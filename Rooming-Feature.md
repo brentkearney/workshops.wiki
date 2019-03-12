@@ -72,22 +72,37 @@ So for example, to have all Professors from France automatically assigned to an 
 'Automated Assignment' => [
   {
     'space' => 'Grand-Hôtel',
-    'condition' => {
-      'people' => [ 'country', '==', 'France' ],
-      'people' => [ 'title', '=~', '/Professor/' ]
-    },
+    'condition' => [
+      [ 'person.country', '==', 'France' ],
+      [ 'person.title', '=~', '/Professor/' ]
+    ],
   },
   {
     'space' => 'Hotel ibis',
-    'condition' => {
-      'memberships' => [ 'role', '==', 'Observer' ]
-    }
+    'condition' => [
+      [ 'role', '==', 'Observer' ]
+    ]
   },
     'space' => 'Avalon',
-    'condition' => {
-      'memberships' => [ 'special_info', '=~', '/[Vv]egetarian/' ]
-    }
+    'condition' => [
+      [ 'special_info', '=~', '/[Vv]egetarian/' ]
+    ]
   }
 ]
+```
 
-Then we can iterate over the 'Automated Assignment' array, and for each item, assign event participants based on the space and conditions given. If there are remaining unassigned participants, assign them a random space & room.
+Then we can iterate over the 'Automated Assignment' array, and for each item, assign event participants based on the space and conditions given in the settings. If there are remaining unassigned participants, assign them a random space & room.
+
+Implementation might be something like this:
+```
+assignments = GetSetting.automated_assignments
+assignments.each do |a|
+  a['condition'].each do |c|
+    @confirmed_members.select do |member|
+      if member.send(c[0]).public_send(c[1])(c[2])
+        assign_room(a['space'], member)
+      end
+    end
+  end
+end
+```
