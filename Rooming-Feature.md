@@ -1,6 +1,6 @@
 I wanted to write down some ideas I have on how to implement the [rooming feature](https://github.com/brentkearney/workshops/projects/1#card-18590652) of Workshops, and this seems like as good a place as any. 
 
-### Core functionality
+## Core functionality
 As the [card](https://github.com/brentkearney/workshops/projects/1#card-18590652) outlines, the core functionality of the rooming feature should be:
 
 * information about what rooms are available for staff to assign to workshop participants should be stored in the database, to make it easy for Workshops to be used to organize events at any venue.
@@ -12,9 +12,10 @@ As the [card](https://github.com/brentkearney/workshops/projects/1#card-18590652
 * it should have a flexible structure for the unlimited possibilities of accommodation types
 
 
-### Implementation ideas
+## Implementation ideas
 
-* The data structure could be a multi-dimensional array, stored in the database (the [Settings](https://github.com/huacnlee/rails-settings-cached) feature can already provide this). To allow for various locations, each with their own set of rooms, it could have this structure:
+### Data Structure
+The data structure could be a multi-dimensional array, stored in the database (the [Settings](https://github.com/huacnlee/rails-settings-cached) feature can already provide this). To allow for various locations, each with their own set of rooms, it could have this structure:
 ```
 {
    'Space 1' => [ 'room 1', 'room 2', 'room 3', ... ], 
@@ -39,7 +40,6 @@ One could choose to divide a space up, for example have a space for each floor o
 ```
 
 ### Visual booking
-
 For each space, you could present a simple interactive graphic representation of the "space", such as a rectangle. Within the rectangle would be clickable squares representing each room. The user could click on a room to assign it to an event participant.
 
 This is why one might want to represent a building as one space per floor -- because only so many squares will fit on the graphic representation of rooms inside the space.
@@ -48,5 +48,41 @@ In the Membership list, a navigation section could be called "Rooming" or "Room 
 
 
 ### Automated room assignment
+Another helpful feature would be a way to automatically assign rooms to all participants, based on a set of rules that is configurable to the user. The staff member could start off by clicking the "Assign Rooms Automatically" button, which would assign an available room to every confirmed participant.
 
-I think another helpful feature would be a way to automatically assign rooms to all participants, based on a set of rules that is configurable to the user.
+This could be a random assignment, if no rules are set. But I envision a part of the Room settings for storing automatic assignment rules. For example, perhaps there is some reason to assign males to one space, and females to another. Or senior researchers together, and junior researchers together. In any case, a way to assign arbitrary criteria for random room assignment within user-set constraints.
+
+```
+'Automated Assignment' => [
+  {
+    'space' => 'space name',
+    'condition' => {
+      'people (model name)' => [ 'attribute name', 'operator', 'comparison string' ],
+      'membership' => [ 'attribute name', 'operator', 'comparison string' ]
+    },
+  },...
+}
+```
+
+So for example, to have all participants from France automatically assigned to an available room in the space named "Grand-Hôtel", and all participants with the role "Observer" assigned to a room in "Hotel ibis", and anyone with the word "vegetarian" in the membership.special_info field assigned to the space named "Avalon", you would have a setting such as:
+
+```
+'Automated Assignment' => [
+  {
+    'space' => 'Grand-Hôtel',
+    'condition' => {
+      'people' => [ 'country', '==', 'France' ]
+    },
+  },
+  {
+    'space' => 'Hotel ibis',
+    'condition' => {
+      'memberships' => [ 'role', '==', 'Observer' ]
+    }
+  },
+    'space' => 'Avalon',
+    'condition' => {
+      'memberships' => [ 'special_info', '=~', '/[Vv]egetarian/' ]
+    }
+  }
+]
