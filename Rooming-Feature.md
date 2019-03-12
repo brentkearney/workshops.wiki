@@ -23,7 +23,7 @@ The data structure could be a multi-dimensional array, stored in the database (t
 }
 ```
 
-To take the example of one of the BIRS locations, the CMO, guests stay in hotels. Currently we use 2 of them. The staff must assign rooms to event participants. So the Room Setting for CMO might be something like:
+To take the example of one of the BIRS locations, the CMO, guests stay one of two in hotels. The staff must assign rooms to incoming event participants. So the Room Setting for CMO might be something like:
 ```
 {
    'Hacienda Los Laureles' => [ 'Suite 001', 'Suite 002', 'Suite 003'... ],
