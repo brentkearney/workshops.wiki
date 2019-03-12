@@ -95,7 +95,7 @@ Then we can iterate over the 'Automated Assignment' array, and for each item, as
 
 Implementation might be something like this:
 ```
-assignments = GetSetting.automated_assignments
+assignments = GetSetting.automated_assignments(@event.location)
 assignments.each do |a|
   a['condition'].each do |c|
     @confirmed_members.select do |member|
