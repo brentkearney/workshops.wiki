@@ -66,14 +66,15 @@ This could be a random assignment, if no rules are set. But I envision a part of
 }
 ```
 
-So for example, to have all participants from France automatically assigned to an available room in the space named "Grand-Hôtel", and all participants with the role "Observer" assigned to a room in "Hotel ibis", and anyone with the word "vegetarian" in the membership.special_info field assigned to the space named "Avalon", you would have a setting such as:
+So for example, to have all Professors from France automatically assigned to an available room in the space named "Grand-Hôtel", and all participants with the role "Observer" assigned to a room in "Hotel ibis", and anyone with the word "vegetarian" in the membership.special_info field assigned to the space named "Avalon", you would have a setting such as:
 
 ```
 'Automated Assignment' => [
   {
     'space' => 'Grand-Hôtel',
     'condition' => {
-      'people' => [ 'country', '==', 'France' ]
+      'people' => [ 'country', '==', 'France' ],
+      'people' => [ 'title', '=~', '/Professor/' ]
     },
   },
   {
@@ -88,3 +89,5 @@ So for example, to have all participants from France automatically assigned to a
     }
   }
 ]
+
+Then we can iterate over the 'Automated Assignment' array, and for each item, assign event participants based on the space and conditions given. If there are remaining unassigned participants, assign them a random space & room.
