@@ -58,10 +58,10 @@ This could be a random assignment, if no rules are set. But I envision a part of
 'Automated Assignment' => [
   {
     'space' => 'space name',
-    'condition' => {
-      'people (model name)' => [ 'attribute name', 'operator', 'comparison string' ],
-      'membership' => [ 'attribute name', 'operator', 'comparison string' ]
-    },
+    'condition' => [
+      [ 'attribute name', 'operator', 'comparison string' ],
+      [ 'attribute name', 'operator', 'comparison string' ]
+    ],
   },...
 }
 ```
