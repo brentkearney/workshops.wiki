@@ -46,7 +46,7 @@ This is why one might want to represent a building as one space per floor -- bec
 
 In the Membership list, a navigation section could be called "Rooming" or "Room Booking". This would list the confirmed members, with a column for "Room", and a clickable link in that column: `"(Not Set)"` or e.g. `Room 211`. Clicking the link would bring up the visual representation, where the user could click through to the space they want, and then click on the room within that space, to assign.
 
-I had in mind staff users would be doing this, but it might even be desirable to have participants assign their own rooms...
+I had in mind staff users would be doing this, but it might even be desirable to have participants choose their own rooms...
 
 
 ### Automated room assignment
