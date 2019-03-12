@@ -21,4 +21,20 @@ As the [card](https://github.com/brentkearney/workshops/projects/1#card-18590652
    'Space 2' => [ 'room 1', 'room 2', 'room 3'...]
 }
 
+To take the example of one of the BIRS locations, the CMO, guests stay in hotels. Currently we use 2 of them. The staff must assign rooms to event participants. So the Room Setting for CMO might be something like:
+```
+{
+   'Hacienda Los Laureles' => [ 'Suite 001', 'Suite 002', 'Suite 003'... ],
+   'Hotel Angel Inn' => [ 'Room 102', 'Room 203', 'Room 304'... ]
+}
+```
+
+One could choose to divide a space up, for example have a space for each floor of the same building:
+```
+{
+   'Corbett Hall Floor 1' => [ 'CH 5011', 'CH 5012', 'CH 5012'... ],
+   'Corbett Hall Floor 2' => [ 'CH 5021', 'CH 5022', 'CH 5023'... ],
+}
+```
+
 
