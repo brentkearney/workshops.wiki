@@ -99,7 +99,7 @@ assignments = GetSetting.automated_assignments(@event.location)
 assignments.each do |a|
   a['condition'].each do |c|
     @confirmed_members.select do |member|
-      if member.send(c[0]).public_send(c[1])(c[2])
+      if member.send(c[0]).public_send(c[1], c[2])
         assign_room(a['space'], member)
       end
     end
