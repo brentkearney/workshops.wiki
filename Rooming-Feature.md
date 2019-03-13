@@ -97,15 +97,20 @@ Implementation might be something like this:
 ```
 assignments = GetSetting.automated_assignments(@event.location)
 assignments.each do |a|
+  # check each member for whether they should be booked in a['space']
   @confirmed_members.each do |member|
+    book_here = false
     a['condition'].each do |c|
-      args = c[0].split('.') if c[0] =~ /\Aperson/
-      if args && member.person.send(args[1]).public_send(c[1], c[2]) ||
-        if member.send(c[0]).public_send(c[1], c[2])
-          assign_room(a['space'], member)
-        end
+      attribute = nil
+      if c[0] =~ /\Aperson/
+       attribute = member.person.send(c[0].split('.').last)
+      else
+       attribute = member.send(c[0])
       end
+      book_here = attribute.public_send(c[1], c[2])
+      break unless book_here
     end
+    assign_room(a['space'], @confirmed_members.delete(member)) if book_here      
   end
 end
 ```
