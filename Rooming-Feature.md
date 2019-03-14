@@ -41,9 +41,9 @@ One could choose to divide a space up, for example have a space for each floor o
 
 
 ### Visual booking
-For each space, you could present a simple interactive graphic representation of the "space", such as a rectangle. Within the rectangle would be clickable squares representing each room. The user could click on a room to assign it to an event participant.
+For each space, a simple interactive graphic representation of the "space", such as a rectangle, could be presented to the user (who is booking rooms for event members). Within the rectangle would be clickable squares representing each room. The user could click on a room to assign it to an event participant.
 
-This is why one might want to represent a building as one space per floor -- because only so many squares will fit on the graphic representation of rooms inside the space.
+This is why one might want to represent a building as one space per floor -- because a limited number of squares will fit on the graphic representation of rooms inside the rectangle (space).
 
 In the Membership list, a navigation section could be called "Rooming" or "Room Booking". This would list the confirmed members, with a column for "Room", and a clickable link in that column: `"(Not Set)"` or e.g. `Room 211`. Clicking the link would bring up the visual representation, where the user could click through to the space they want, and then click on the room within that space, to assign.
 
