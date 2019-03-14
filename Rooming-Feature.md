@@ -5,7 +5,7 @@ As the [card](https://github.com/brentkearney/workshops/projects/1#card-18590652
 
 * information about what rooms are available for staff to assign to workshop participants should be stored in the database, to make it easy for Workshops to be used to organize events at any venue.
 
-* the interface should be intuitive and resistant to human error
+* the interface for assigning rooms should be intuitive and resistant to human error
 
 * it should support overlapping event dates
 
