@@ -53,7 +53,7 @@ I had in mind staff users would be doing this, but it might even be desirable to
 ### Automated room assignment
 Another helpful feature would be a way to automatically assign rooms to all participants, based on a set of rules that is configurable to the user. The staff member could start off by clicking the "Assign Rooms Automatically" button, which would assign an available room to every confirmed participant.
 
-This could be a random assignment, if no rules are set. But I envision a part of the Room settings for storing automatic assignment rules. For example, perhaps there is some reason to assign males to one space, and females to another. Or senior researchers together, and junior researchers together. In any case, a way to assign arbitrary criteria for random room assignment within user-set constraints. If there are unassigned participants after the constraints are met, they should be assigned rooms based on a set order of preference, i.e. in case certain spaces should be filled up before others.
+This could be a random assignment, if no rules are set. But I envision a part of the Room settings for storing automatic assignment rules. For example, perhaps there is some reason to assign males to one space, and females to another. Or senior researchers together, and junior researchers together. In any case, a way to assign arbitrary criteria for random room assignment within user-set constraints.
 
 ```
 'Automated Assignment' => [
@@ -115,3 +115,5 @@ assignments.each do |a|
   end
 end
 ```
+
+If there are unassigned participants after iterating over the settings, they should be assigned rooms based on a set order of preference, i.e. in case certain spaces should be filled up before others.
